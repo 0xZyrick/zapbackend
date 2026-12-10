@@ -27,6 +27,10 @@ const rollFor = (hs: bigint, as: bigint, turn: number): [number, number] => [Num
 let st = 24681357; const rnd = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return st / 4294967296; };
 const pick = <T,>(a: T[]) => a[Math.min(a.length - 1, Math.floor(rnd() * a.length))];
 
+const xHex = BOT_KEY.toString(16).padStart(64, '0');
+const verifyX = (sig: { r: bigint; s: bigint }, msg: string) =>
+  ['02', '03'].some((pre) => { try { return ec.starkCurve.verify(sig as never, msg, pre + xHex); } catch { return false; } });
+
 interface Rec { hr: number; hs: bigint; ar: number; as: bigint; r: bigint; s: bigint }
 function playMatch(fh: number, fa: number) {
   let c = R.newCore(fh, fa); const recs: Rec[] = [];
@@ -36,7 +40,7 @@ function playMatch(fh: number, fa: number) {
     const hp = commitHash(hr, hs, PLAYER, turn), hb = commitHash(ar, as, BOT_KEY, turn);
     const msg = hex(turnMessage(turn, hp, hb));
     const sig = ec.starkCurve.sign(msg, PRIV);
-    if (!ec.starkCurve.verify(sig, msg, PUB)) throw new Error('self-check: signature does not verify');
+    if (!verifyX(sig, msg)) throw new Error('self-check: signature does not verify');
     const [roll10, zb] = rollFor(hs, as, turn);
     c = R.step(c, hr, ar, roll10, zb).core;
     recs.push({ hr, hs, ar, as, r: sig.r, s: sig.s });

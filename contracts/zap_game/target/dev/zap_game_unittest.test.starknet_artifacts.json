@@ -1,0 +1,1 @@
+{"version":1,"contracts":[{"id":"nctn2nt0nujp4","package_name":"zap_game","contract_name":"ZapGame","module_path":"zap_game::game::ZapGame","artifacts":{"sierra":"zap_game_unittest_ZapGame.test.contract_class.json","casm":null}}]}

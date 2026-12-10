@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "starknet": "^10.8.0"
+  }
+}

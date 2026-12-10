@@ -28,7 +28,8 @@ export async function starknetCrypto(): Promise<Crypto> {
       try {
         // compact signature (r || s, 32 bytes each) against the public key's x coordinate
         const compact = r.toString(16).padStart(64, '0') + s.toString(16).padStart(64, '0');
-        return ec.starkCurve.verify(compact, hex(msg), hex(pub));
+        const x = pub.toString(16).padStart(64, '0');
+        return ['02', '03'].some((pre) => ec.starkCurve.verify(compact, hex(msg), pre + x));
       } catch {
         return false;
       }
