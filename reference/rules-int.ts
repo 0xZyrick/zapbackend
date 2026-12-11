@@ -101,13 +101,14 @@ export function step(c: Core, homeRead: number, awayRead: number, roll10: number
 
   let outcome: number, phase = c.phase, possession = c.possession, zone = c.zone;
   if (base === WIN) {
-    if (!passed) outcome = BLOCKED;
+    if (!passed) { outcome = TURNOVER; phase = MID; possession = defender; zone = CENTER; } // lucky stop: the ball is lost
     else if (c.phase === MID) { outcome = ADVANCE; phase = ATT; zone = atk === WIDE ? (zoneBit === 0 ? LEFT : RIGHT) : CENTER; }
     else if (atk === HOLD) outcome = HOLD_ADVANTAGE;
     else { outcome = GOAL; phase = MID; possession = defender; zone = CENTER; }
   } else if (base === NEUTRAL) {
-    if (passed) { outcome = KEEP_MIDFIELD; phase = MID; } else outcome = WASTED;
-  } else if (passed) { outcome = SURVIVED; phase = MID; }
+    if (passed) outcome = KEEP_MIDFIELD; // keep the ball, same phase
+    else { outcome = TURNOVER; phase = MID; possession = defender; zone = CENTER; } // a failed play loses the ball
+  } else if (passed) outcome = SURVIVED; // held on, same phase
   else { outcome = TURNOVER; phase = MID; possession = defender; zone = CENTER; }
   const goal = outcome === GOAL;
 

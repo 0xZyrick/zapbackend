@@ -11,33 +11,33 @@ fn settle_happy_path() {
     let id = state.start_match(0, 3, 1);
     set_caller_address(player());
     state.settle_match(id, array![
-        TurnRecord { home_read: 1, home_salt: 0xae6f4, away_read: 8, away_salt: 0xa52b5, sig_r: 0x4d1b98ebb238cc2913ff08100aa0b08ed1d12b5bba2a3973b068408ded9d1fa, sig_s: 0x1c678275b6d732ef88a80bb32f255e11fb27028e3d3743d309c415934569202 },
-        TurnRecord { home_read: 0, home_salt: 0x1d25f, away_read: 7, away_salt: 0x444e6, sig_r: 0x45b60c48d8bdd8980b8b7a759c5ce52681623210eb8d5249795cdd5e4f7ef96, sig_s: 0x7881a5792e9c8e7af52fa354daa4c47af8d4bc2f2f21ff3dd359ed6316e3e72 },
-        TurnRecord { home_read: 3, home_salt: 0x81500, away_read: 7, away_salt: 0x8f9c2, sig_r: 0x6cf7c48cec073ac01b7c2e9de60b90cae720978574fcdc3023ee66f89e4ca50, sig_s: 0x51b8d9d17eecf8b0b6347a23a6092d8fcf2205c4ee68316e474148b1658b62 },
-        TurnRecord { home_read: 7, home_salt: 0xb46c, away_read: 2, away_salt: 0xa2e0d, sig_r: 0x599c4282dc150b002f109ab4678a36fb8cc1814712505dc7ceb9a7929552874, sig_s: 0x1b6813bcc0cc5556501a8d8a75f31df02a5245b86c72304f8151130ba89dc02 },
-        TurnRecord { home_read: 7, home_salt: 0x28aa5, away_read: 0, away_salt: 0x104172, sig_r: 0x44032e5e8976df9f7fea5c289a126bc4947d6a0c4cba1c246f470bae636bc87, sig_s: 0x23ca8b7c50adfb958c0e4552c11316776ebdc1c5802e4bacb07954b74ae0655 },
-        TurnRecord { home_read: 7, home_salt: 0x674ca, away_read: 3, away_salt: 0x8d106, sig_r: 0x19590081939be26529a2d9d41040b82be22ff5f747dc0b616a63f32842edfa2, sig_s: 0x148a9a423a0f2c749c6d862b1a4f750e5a22dd807b92c5ccd8c96f27e0ad1a5 },
-        TurnRecord { home_read: 2, home_salt: 0xa869b, away_read: 8, away_salt: 0x12628d, sig_r: 0x3ef011a7a37772318ba6dfd21a6e6a5c770da84b4cad261d27fd262fe1c5f26, sig_s: 0x2af0a80ad0f6ca735de160f0bf478c8b52abf8ed7031411ed9f7846ce3c6ee5 },
-        TurnRecord { home_read: 6, home_salt: 0x39b34, away_read: 0, away_salt: 0x14308a, sig_r: 0x9a4355fa8bcbe09bc6201fdaed22ac776bb1e7c20e3e86d003e150d0b3490c, sig_s: 0x2f52140947b3d3f9958657e141306f5aa88be8bb800a9b1ad3de5eed3add9b6 },
-        TurnRecord { home_read: 6, home_salt: 0xd148f, away_read: 0, away_salt: 0x145ab4, sig_r: 0x68d05dcd0d9c67d96b1781f8c4258b266f80efe9987015e37b0af009a056655, sig_s: 0x738e7cfeeda17b8b3bbabb986dbf61a3657ab0df44e7996a8f6860c431403a8 },
-        TurnRecord { home_read: 1, home_salt: 0x9fc84, away_read: 7, away_salt: 0x13e9af, sig_r: 0x1b82f7a40ded8796ef3d14f32e1104088b879245bdd2cddf603fec2d06ed464, sig_s: 0x13301758eef0c0c6fca3c27415aa5d4d396069c10444f172f755bacee298400 },
-        TurnRecord { home_read: 6, home_salt: 0x49973, away_read: 2, away_salt: 0x14eb54, sig_r: 0x13b1b80009d98dae67390e692989326e01a5ac03eecf446351fec6791cd1182, sig_s: 0x4db418756e77fa9ce167ef336a11ef25db0b6f976740d066424e76ea8929c9 },
-        TurnRecord { home_read: 6, home_salt: 0xd387d, away_read: 1, away_salt: 0x1d1dc2, sig_r: 0x72e2f1a059d2b1f5538ed60bad47623e12386ba64e1c05cbc7e550941ee864b, sig_s: 0x4777a8660b67c1397fb48f3882fb5a6d669d4b20c61cff75774ef76e4ce5db7 },
-        TurnRecord { home_read: 7, home_salt: 0x7fed2, away_read: 3, away_salt: 0x1ab255, sig_r: 0x79a030f4014172e04751736ad043a39302eea6682ff3d90d913d958cacbd47a, sig_s: 0x58362a6b8ed1800a8adc1192b7bb68d324589b94ae2bced2fbd66b1d0f278c },
-        TurnRecord { home_read: 0, home_salt: 0xb2ad9, away_read: 8, away_salt: 0x1dd673, sig_r: 0x46ea81575aaab8c3c495b19263a35b7388a71d30e0505ac46c758c622b21d5d, sig_s: 0x26f1bab66419b0176867ba674e84a88520e19cb5f34b98316a82e26b384ce33 },
-        TurnRecord { home_read: 4, home_salt: 0xab689, away_read: 8, away_salt: 0x1d1158, sig_r: 0x98dc0c7d53478741004d49202b8bb9c12bdccf4e24c8557f8d7337d73f2cf0, sig_s: 0x28268f0943cba3fdb3a6b2ed9fe7a7e58cb7a2558ece32a058db36ea2f67d59 },
-        TurnRecord { home_read: 7, home_salt: 0x3b93a, away_read: 1, away_salt: 0x1a537f, sig_r: 0x3f2626f3c1847eb772ecf6a6444f465351122c4bbb03eb248a88ecf3b5bf85b, sig_s: 0x67f9b86b21d983d45456d0fb75f3efd2f1c8446ea33f30a4f6b4b0d6015bdcf },
-        TurnRecord { home_read: 0, home_salt: 0x4b1c6, away_read: 7, away_salt: 0x2370ee, sig_r: 0xb2b498c25a9822b578dcb49710c850ba175b254a00ddbf8cf9874aec076d59, sig_s: 0x5be3aa78a795662686c1699de8c38983554ac733cab01fb6a4a77ee5f8ce71e },
-        TurnRecord { home_read: 1, home_salt: 0xc4927, away_read: 7, away_salt: 0x26a25a, sig_r: 0x6f9c9f9889f011bb03ee64290c9fbea4bc481ff463719a9a65b342c109939a9, sig_s: 0x4d44e7ae0739d744ea32bd03702542e0f78868df8d707bd36aa7c3ee0fd6be7 },
-        TurnRecord { home_read: 7, home_salt: 0x83961, away_read: 0, away_salt: 0x20cdd9, sig_r: 0x6fe587571a5043c8ffe5dd4524301080def35a1a5e86d1aea25da1015a34dd2, sig_s: 0x7e3ab223fd404df3c903644a6871ec6ec99231b073906f3e1bbdcd7239922e3 },
-        TurnRecord { home_read: 6, home_salt: 0x4cc1e, away_read: 3, away_salt: 0x2bc225, sig_r: 0x77667502784652f44e77f5fd95d067c8f913de0139363ed3c125502f053eabb, sig_s: 0x2d62a544207ea569d0c7b814a99a2678d286d6c246a0019b5ddc16f5ac3afac },
+        TurnRecord { home_read: 0, home_salt: 0x633e1, away_read: 8, away_salt: 0x430e0, sig_r: 0x3e400f6c34d118e1a96ba0ff38eefb7ba5ce88c9b08a2a3b3b27208d295b9c6, sig_s: 0xfbe3ec8a531f76d542a48aa529275290c2219823205339e145a33008a0880c },
+        TurnRecord { home_read: 7, home_salt: 0xde1ce, away_read: 2, away_salt: 0xf78ef, sig_r: 0x35c1b9f058ebc7b2459cd63f7715f96d3b1fac28256fe5432a4e7feeedbea16, sig_s: 0x27b3867a247bb610ea54ed0ca35b1988d9066810eb968d946f7a29c1416a849 },
+        TurnRecord { home_read: 2, home_salt: 0x67427, away_read: 7, away_salt: 0x6b9e3, sig_r: 0x4791747ba4b1463bd7cab48fef3ae8af8c9fa8532e4536c643f75704a776da9, sig_s: 0x174cbaaa351002fe481c7797c8b89ae7dec94cb0f9de75c8c45c3454e011cbc },
+        TurnRecord { home_read: 0, home_salt: 0x4cd03, away_read: 7, away_salt: 0xa79ff, sig_r: 0x7dddef9c12fe9f4b03396ea1019cbddbdad751c28ee25fcba3ab76fdfaf0f4e, sig_s: 0x57f1b1821d7a2d1e0f18b29710f137c3c755a8508c23cfb782da9817d4f59e2 },
+        TurnRecord { home_read: 4, home_salt: 0x7f7ff, away_read: 8, away_salt: 0xeeff0, sig_r: 0x5125611307cf9c2492ff4a2d22ba71030d442215479e97c326e57ca1ab9067b, sig_s: 0xc304841b02d4c8fa281ca46e59f1e28c778a52e13f7819975baa7d6883b4ed },
+        TurnRecord { home_read: 7, home_salt: 0x64c2d, away_read: 0, away_salt: 0x13d118, sig_r: 0x5932a2434f37b793cd7a83fdc79d6b6c36143405d92159afba9a630a6edc5ed, sig_s: 0x7d459e64870a83523af4bc9dbde3e34ef7b9ccd89a96839d5fcde759027173a },
+        TurnRecord { home_read: 7, home_salt: 0x5b737, away_read: 3, away_salt: 0xff6e5, sig_r: 0x77c317f2f7c2df5b06b50e25e78edc87ef940dac82637fcb725792ac4367a0b, sig_s: 0x34de39f3a575d1333efb9bf16acd3e87dd026399db935dc5a99713fb97df098 },
+        TurnRecord { home_read: 0, home_salt: 0x359ef, away_read: 8, away_salt: 0x1a6c90, sig_r: 0x6226b4c257da44a133661ebfb9c0e012753207f5f4cc8b1cee74a4fc5506275, sig_s: 0x4da573eb64a7fc8e14cc023be71f513cdb6ea04c755aa8fcca3b6cddc10ac7f },
+        TurnRecord { home_read: 4, home_salt: 0xb056e, away_read: 8, away_salt: 0xe958d, sig_r: 0x5ed446006466565d27ec164a91081b78fbd7f21c00c6898bb3cf2c0e161501e, sig_s: 0x3d0e5e888570e3fa2a5cca6e5d3532b3d50d809bc68029af17af88c64de2a27 },
+        TurnRecord { home_read: 6, home_salt: 0xd592f, away_read: 1, away_salt: 0x123e9e, sig_r: 0x6896b219264f87cee4b06da4319df10ead82aeeba49b7be71cea76729d492bd, sig_s: 0x2ed197f4dea5d340bee8bd8ab6d15d339656276d0329076262928b824899449 },
+        TurnRecord { home_read: 6, home_salt: 0xa7928, away_read: 2, away_salt: 0x11bdfc, sig_r: 0x67682d201aab164a81747bad781f3941ff0cc89ad19c617cae56d633d77b6e8, sig_s: 0x2bdba7195a490254acba70b4ea04ff015b05d000ee45241fd5ebe914b602235 },
+        TurnRecord { home_read: 6, home_salt: 0x938de, away_read: 1, away_salt: 0x1aa7a6, sig_r: 0x5cc834d3afe7955711a36c02c85e1e4ef8b80d7e0bfee2ed8a7e6f0668b6ee1, sig_s: 0x23a10536928603fc9f6194d642b605ba3f04ab636f86d6d2c1f60686a5d7316 },
+        TurnRecord { home_read: 1, home_salt: 0xd83ee, away_read: 8, away_salt: 0x1bab27, sig_r: 0x6ee45f9bd59e57835127ae853d70c4255139815ec54af07ab3a71111eb3f4e9, sig_s: 0x149de17614bba78849e2072b0faf62911c65c138e041d421a2512ae6328b19 },
+        TurnRecord { home_read: 0, home_salt: 0x79414, away_read: 7, away_salt: 0x14df45, sig_r: 0x6a4927e5f5e9069c1b1eb2ca431e2615232a0ab218e00b8f32b1428218a4273, sig_s: 0x621eab436560935b8cec5b65f75e8289c7b32f1f47ed8979d475dabef016582 },
+        TurnRecord { home_read: 3, home_salt: 0x5a08c, away_read: 8, away_salt: 0x1c5187, sig_r: 0x4cc285fafb6316224c5dc9e97a120787028657a3850302c8c30cb606dea00, sig_s: 0x5571772803f9d2b20ff3350bc84013bd827b9ee2a13666ba71ef55fa1eea8f3 },
+        TurnRecord { home_read: 7, home_salt: 0x10a187, away_read: 0, away_salt: 0x189226, sig_r: 0x48d6aa36db3ab83bc4857d3ae9d0f4355208d26ac8dc9f8cf0cfc3092d6e055, sig_s: 0x500434f5eb8b5ebe4d4691b7be68001dedf1400a79bb0cf139f242058f4ea96 },
+        TurnRecord { home_read: 7, home_salt: 0x5749b, away_read: 3, away_salt: 0x1a2bbc, sig_r: 0x73f91a6e4f098cc5e889c9e76dfb4400359db41dd9b37d746087bab71de6fed, sig_s: 0x414f36d296b227887196e8ddba9ce01e81272835d97760fa54adda168808835 },
+        TurnRecord { home_read: 1, home_salt: 0xbcb11, away_read: 8, away_salt: 0x1b7598, sig_r: 0x747e331c8f2ea9b008fec3362d941c69ac6a7905f389c60df945a0bf7e0be37, sig_s: 0x79931b23bc51337123dd91c23d753f26d9e865ea5c8e75ebc4477a1329d8244 },
+        TurnRecord { home_read: 6, home_salt: 0xc45e0, away_read: 2, away_salt: 0x269377, sig_r: 0x1cfd59d16a5ebb7084efd983696f3e340cec088b6bc876bf4f41546320ca060, sig_s: 0x65c5240241495a1da6e8f53981f44796eef6db90295b1cfbd79108e7ebb10e6 },
+        TurnRecord { home_read: 7, home_salt: 0xf3887, away_read: 0, away_salt: 0x2ac4a5, sig_r: 0x5a0571a3ea1fa153da251cc1dabc7ac4ace53288a6392f47c2c3613b0bdb925, sig_s: 0x64cf0f23f0a2c436716ed01d67e2fb21e21427b496f21ca46fe07c0701fed06 },
     ]);
     let m = state.get_match(id);
     assert(m.status == 1 && m.core.finished && m.core.turn == 20, 'settled');
-    assert(m.core.score_home == 1 && m.core.score_away == 2, 'score');
+    assert(m.core.score_home == 0 && m.core.score_away == 2, 'score');
     let c = state.get_club(player());
     assert(c.wins == 0 && c.draws == 0 && c.losses == 1, 'club result');
-    assert(c.goals_for == 1 && c.goals_against == 2, 'club goals');
+    assert(c.goals_for == 0 && c.goals_against == 2, 'club goals');
     assert(state.get_active_match(player()) == 0, 'active cleared');
 }
 
@@ -50,25 +50,25 @@ fn settle_rejects_a_swapped_read() {
     let id = state.start_match(0, 3, 1);
     set_caller_address(player());
     state.settle_match(id, array![
-        TurnRecord { home_read: 1, home_salt: 0xae6f4, away_read: 8, away_salt: 0xa52b5, sig_r: 0x4d1b98ebb238cc2913ff08100aa0b08ed1d12b5bba2a3973b068408ded9d1fa, sig_s: 0x1c678275b6d732ef88a80bb32f255e11fb27028e3d3743d309c415934569202 },
-        TurnRecord { home_read: 0, home_salt: 0x1d25f, away_read: 7, away_salt: 0x444e6, sig_r: 0x45b60c48d8bdd8980b8b7a759c5ce52681623210eb8d5249795cdd5e4f7ef96, sig_s: 0x7881a5792e9c8e7af52fa354daa4c47af8d4bc2f2f21ff3dd359ed6316e3e72 },
-        TurnRecord { home_read: 3, home_salt: 0x81500, away_read: 7, away_salt: 0x8f9c2, sig_r: 0x6cf7c48cec073ac01b7c2e9de60b90cae720978574fcdc3023ee66f89e4ca50, sig_s: 0x51b8d9d17eecf8b0b6347a23a6092d8fcf2205c4ee68316e474148b1658b62 },
-        TurnRecord { home_read: 7, home_salt: 0xb46c, away_read: 2, away_salt: 0xa2e0d, sig_r: 0x599c4282dc150b002f109ab4678a36fb8cc1814712505dc7ceb9a7929552874, sig_s: 0x1b6813bcc0cc5556501a8d8a75f31df02a5245b86c72304f8151130ba89dc02 },
-        TurnRecord { home_read: 7, home_salt: 0x28aa5, away_read: 0, away_salt: 0x104172, sig_r: 0x44032e5e8976df9f7fea5c289a126bc4947d6a0c4cba1c246f470bae636bc87, sig_s: 0x23ca8b7c50adfb958c0e4552c11316776ebdc1c5802e4bacb07954b74ae0655 },
-        TurnRecord { home_read: 0, home_salt: 0x674ca, away_read: 3, away_salt: 0x8d106, sig_r: 0x19590081939be26529a2d9d41040b82be22ff5f747dc0b616a63f32842edfa2, sig_s: 0x148a9a423a0f2c749c6d862b1a4f750e5a22dd807b92c5ccd8c96f27e0ad1a5 },
-        TurnRecord { home_read: 2, home_salt: 0xa869b, away_read: 8, away_salt: 0x12628d, sig_r: 0x3ef011a7a37772318ba6dfd21a6e6a5c770da84b4cad261d27fd262fe1c5f26, sig_s: 0x2af0a80ad0f6ca735de160f0bf478c8b52abf8ed7031411ed9f7846ce3c6ee5 },
-        TurnRecord { home_read: 6, home_salt: 0x39b34, away_read: 0, away_salt: 0x14308a, sig_r: 0x9a4355fa8bcbe09bc6201fdaed22ac776bb1e7c20e3e86d003e150d0b3490c, sig_s: 0x2f52140947b3d3f9958657e141306f5aa88be8bb800a9b1ad3de5eed3add9b6 },
-        TurnRecord { home_read: 6, home_salt: 0xd148f, away_read: 0, away_salt: 0x145ab4, sig_r: 0x68d05dcd0d9c67d96b1781f8c4258b266f80efe9987015e37b0af009a056655, sig_s: 0x738e7cfeeda17b8b3bbabb986dbf61a3657ab0df44e7996a8f6860c431403a8 },
-        TurnRecord { home_read: 1, home_salt: 0x9fc84, away_read: 7, away_salt: 0x13e9af, sig_r: 0x1b82f7a40ded8796ef3d14f32e1104088b879245bdd2cddf603fec2d06ed464, sig_s: 0x13301758eef0c0c6fca3c27415aa5d4d396069c10444f172f755bacee298400 },
-        TurnRecord { home_read: 6, home_salt: 0x49973, away_read: 2, away_salt: 0x14eb54, sig_r: 0x13b1b80009d98dae67390e692989326e01a5ac03eecf446351fec6791cd1182, sig_s: 0x4db418756e77fa9ce167ef336a11ef25db0b6f976740d066424e76ea8929c9 },
-        TurnRecord { home_read: 6, home_salt: 0xd387d, away_read: 1, away_salt: 0x1d1dc2, sig_r: 0x72e2f1a059d2b1f5538ed60bad47623e12386ba64e1c05cbc7e550941ee864b, sig_s: 0x4777a8660b67c1397fb48f3882fb5a6d669d4b20c61cff75774ef76e4ce5db7 },
-        TurnRecord { home_read: 7, home_salt: 0x7fed2, away_read: 3, away_salt: 0x1ab255, sig_r: 0x79a030f4014172e04751736ad043a39302eea6682ff3d90d913d958cacbd47a, sig_s: 0x58362a6b8ed1800a8adc1192b7bb68d324589b94ae2bced2fbd66b1d0f278c },
-        TurnRecord { home_read: 0, home_salt: 0xb2ad9, away_read: 8, away_salt: 0x1dd673, sig_r: 0x46ea81575aaab8c3c495b19263a35b7388a71d30e0505ac46c758c622b21d5d, sig_s: 0x26f1bab66419b0176867ba674e84a88520e19cb5f34b98316a82e26b384ce33 },
-        TurnRecord { home_read: 4, home_salt: 0xab689, away_read: 8, away_salt: 0x1d1158, sig_r: 0x98dc0c7d53478741004d49202b8bb9c12bdccf4e24c8557f8d7337d73f2cf0, sig_s: 0x28268f0943cba3fdb3a6b2ed9fe7a7e58cb7a2558ece32a058db36ea2f67d59 },
-        TurnRecord { home_read: 7, home_salt: 0x3b93a, away_read: 1, away_salt: 0x1a537f, sig_r: 0x3f2626f3c1847eb772ecf6a6444f465351122c4bbb03eb248a88ecf3b5bf85b, sig_s: 0x67f9b86b21d983d45456d0fb75f3efd2f1c8446ea33f30a4f6b4b0d6015bdcf },
-        TurnRecord { home_read: 0, home_salt: 0x4b1c6, away_read: 7, away_salt: 0x2370ee, sig_r: 0xb2b498c25a9822b578dcb49710c850ba175b254a00ddbf8cf9874aec076d59, sig_s: 0x5be3aa78a795662686c1699de8c38983554ac733cab01fb6a4a77ee5f8ce71e },
-        TurnRecord { home_read: 1, home_salt: 0xc4927, away_read: 7, away_salt: 0x26a25a, sig_r: 0x6f9c9f9889f011bb03ee64290c9fbea4bc481ff463719a9a65b342c109939a9, sig_s: 0x4d44e7ae0739d744ea32bd03702542e0f78868df8d707bd36aa7c3ee0fd6be7 },
-        TurnRecord { home_read: 7, home_salt: 0x83961, away_read: 0, away_salt: 0x20cdd9, sig_r: 0x6fe587571a5043c8ffe5dd4524301080def35a1a5e86d1aea25da1015a34dd2, sig_s: 0x7e3ab223fd404df3c903644a6871ec6ec99231b073906f3e1bbdcd7239922e3 },
-        TurnRecord { home_read: 6, home_salt: 0x4cc1e, away_read: 3, away_salt: 0x2bc225, sig_r: 0x77667502784652f44e77f5fd95d067c8f913de0139363ed3c125502f053eabb, sig_s: 0x2d62a544207ea569d0c7b814a99a2678d286d6c246a0019b5ddc16f5ac3afac },
+        TurnRecord { home_read: 0, home_salt: 0x633e1, away_read: 8, away_salt: 0x430e0, sig_r: 0x3e400f6c34d118e1a96ba0ff38eefb7ba5ce88c9b08a2a3b3b27208d295b9c6, sig_s: 0xfbe3ec8a531f76d542a48aa529275290c2219823205339e145a33008a0880c },
+        TurnRecord { home_read: 7, home_salt: 0xde1ce, away_read: 2, away_salt: 0xf78ef, sig_r: 0x35c1b9f058ebc7b2459cd63f7715f96d3b1fac28256fe5432a4e7feeedbea16, sig_s: 0x27b3867a247bb610ea54ed0ca35b1988d9066810eb968d946f7a29c1416a849 },
+        TurnRecord { home_read: 2, home_salt: 0x67427, away_read: 7, away_salt: 0x6b9e3, sig_r: 0x4791747ba4b1463bd7cab48fef3ae8af8c9fa8532e4536c643f75704a776da9, sig_s: 0x174cbaaa351002fe481c7797c8b89ae7dec94cb0f9de75c8c45c3454e011cbc },
+        TurnRecord { home_read: 0, home_salt: 0x4cd03, away_read: 7, away_salt: 0xa79ff, sig_r: 0x7dddef9c12fe9f4b03396ea1019cbddbdad751c28ee25fcba3ab76fdfaf0f4e, sig_s: 0x57f1b1821d7a2d1e0f18b29710f137c3c755a8508c23cfb782da9817d4f59e2 },
+        TurnRecord { home_read: 4, home_salt: 0x7f7ff, away_read: 8, away_salt: 0xeeff0, sig_r: 0x5125611307cf9c2492ff4a2d22ba71030d442215479e97c326e57ca1ab9067b, sig_s: 0xc304841b02d4c8fa281ca46e59f1e28c778a52e13f7819975baa7d6883b4ed },
+        TurnRecord { home_read: 0, home_salt: 0x64c2d, away_read: 0, away_salt: 0x13d118, sig_r: 0x5932a2434f37b793cd7a83fdc79d6b6c36143405d92159afba9a630a6edc5ed, sig_s: 0x7d459e64870a83523af4bc9dbde3e34ef7b9ccd89a96839d5fcde759027173a },
+        TurnRecord { home_read: 7, home_salt: 0x5b737, away_read: 3, away_salt: 0xff6e5, sig_r: 0x77c317f2f7c2df5b06b50e25e78edc87ef940dac82637fcb725792ac4367a0b, sig_s: 0x34de39f3a575d1333efb9bf16acd3e87dd026399db935dc5a99713fb97df098 },
+        TurnRecord { home_read: 0, home_salt: 0x359ef, away_read: 8, away_salt: 0x1a6c90, sig_r: 0x6226b4c257da44a133661ebfb9c0e012753207f5f4cc8b1cee74a4fc5506275, sig_s: 0x4da573eb64a7fc8e14cc023be71f513cdb6ea04c755aa8fcca3b6cddc10ac7f },
+        TurnRecord { home_read: 4, home_salt: 0xb056e, away_read: 8, away_salt: 0xe958d, sig_r: 0x5ed446006466565d27ec164a91081b78fbd7f21c00c6898bb3cf2c0e161501e, sig_s: 0x3d0e5e888570e3fa2a5cca6e5d3532b3d50d809bc68029af17af88c64de2a27 },
+        TurnRecord { home_read: 6, home_salt: 0xd592f, away_read: 1, away_salt: 0x123e9e, sig_r: 0x6896b219264f87cee4b06da4319df10ead82aeeba49b7be71cea76729d492bd, sig_s: 0x2ed197f4dea5d340bee8bd8ab6d15d339656276d0329076262928b824899449 },
+        TurnRecord { home_read: 6, home_salt: 0xa7928, away_read: 2, away_salt: 0x11bdfc, sig_r: 0x67682d201aab164a81747bad781f3941ff0cc89ad19c617cae56d633d77b6e8, sig_s: 0x2bdba7195a490254acba70b4ea04ff015b05d000ee45241fd5ebe914b602235 },
+        TurnRecord { home_read: 6, home_salt: 0x938de, away_read: 1, away_salt: 0x1aa7a6, sig_r: 0x5cc834d3afe7955711a36c02c85e1e4ef8b80d7e0bfee2ed8a7e6f0668b6ee1, sig_s: 0x23a10536928603fc9f6194d642b605ba3f04ab636f86d6d2c1f60686a5d7316 },
+        TurnRecord { home_read: 1, home_salt: 0xd83ee, away_read: 8, away_salt: 0x1bab27, sig_r: 0x6ee45f9bd59e57835127ae853d70c4255139815ec54af07ab3a71111eb3f4e9, sig_s: 0x149de17614bba78849e2072b0faf62911c65c138e041d421a2512ae6328b19 },
+        TurnRecord { home_read: 0, home_salt: 0x79414, away_read: 7, away_salt: 0x14df45, sig_r: 0x6a4927e5f5e9069c1b1eb2ca431e2615232a0ab218e00b8f32b1428218a4273, sig_s: 0x621eab436560935b8cec5b65f75e8289c7b32f1f47ed8979d475dabef016582 },
+        TurnRecord { home_read: 3, home_salt: 0x5a08c, away_read: 8, away_salt: 0x1c5187, sig_r: 0x4cc285fafb6316224c5dc9e97a120787028657a3850302c8c30cb606dea00, sig_s: 0x5571772803f9d2b20ff3350bc84013bd827b9ee2a13666ba71ef55fa1eea8f3 },
+        TurnRecord { home_read: 7, home_salt: 0x10a187, away_read: 0, away_salt: 0x189226, sig_r: 0x48d6aa36db3ab83bc4857d3ae9d0f4355208d26ac8dc9f8cf0cfc3092d6e055, sig_s: 0x500434f5eb8b5ebe4d4691b7be68001dedf1400a79bb0cf139f242058f4ea96 },
+        TurnRecord { home_read: 7, home_salt: 0x5749b, away_read: 3, away_salt: 0x1a2bbc, sig_r: 0x73f91a6e4f098cc5e889c9e76dfb4400359db41dd9b37d746087bab71de6fed, sig_s: 0x414f36d296b227887196e8ddba9ce01e81272835d97760fa54adda168808835 },
+        TurnRecord { home_read: 1, home_salt: 0xbcb11, away_read: 8, away_salt: 0x1b7598, sig_r: 0x747e331c8f2ea9b008fec3362d941c69ac6a7905f389c60df945a0bf7e0be37, sig_s: 0x79931b23bc51337123dd91c23d753f26d9e865ea5c8e75ebc4477a1329d8244 },
+        TurnRecord { home_read: 6, home_salt: 0xc45e0, away_read: 2, away_salt: 0x269377, sig_r: 0x1cfd59d16a5ebb7084efd983696f3e340cec088b6bc876bf4f41546320ca060, sig_s: 0x65c5240241495a1da6e8f53981f44796eef6db90295b1cfbd79108e7ebb10e6 },
+        TurnRecord { home_read: 7, home_salt: 0xf3887, away_read: 0, away_salt: 0x2ac4a5, sig_r: 0x5a0571a3ea1fa153da251cc1dabc7ac4ace53288a6392f47c2c3613b0bdb925, sig_s: 0x64cf0f23f0a2c436716ed01d67e2fb21e21427b496f21ca46fe07c0701fed06 },
     ]);
 }

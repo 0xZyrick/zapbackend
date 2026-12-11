@@ -339,7 +339,11 @@ pub fn step(c: Core, home_read: u8, away_read: u8, roll10: u32, zone_bit: u8) ->
     let mut zone = c.zone;
     if base == WIN {
         if !passed {
-            outcome = BLOCKED;
+            // lucky stop: the ball is lost and the defender takes it from midfield
+            outcome = TURNOVER;
+            phase = MID;
+            possession = defender;
+            zone = CENTER;
         } else if c.phase == MID {
             outcome = ADVANCE;
             phase = ATT;
@@ -362,14 +366,18 @@ pub fn step(c: Core, home_read: u8, away_read: u8, roll10: u32, zone_bit: u8) ->
         }
     } else if base == NEUTRAL {
         if passed {
+            // keep the ball and stay in the same phase (no drop back from attack)
             outcome = KEEP_MIDFIELD;
-            phase = MID;
         } else {
-            outcome = WASTED;
+            // a failed play loses the ball
+            outcome = TURNOVER;
+            phase = MID;
+            possession = defender;
+            zone = CENTER;
         }
     } else if passed {
+        // held on: same phase
         outcome = SURVIVED;
-        phase = MID;
     } else {
         outcome = TURNOVER;
         phase = MID;

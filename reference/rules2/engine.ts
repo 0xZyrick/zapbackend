@@ -61,16 +61,17 @@ export function resolveTurn(state: MatchState, reads: Record<Side, Read>, opts: 
   const c = state.possession, d = other(c), atk = reads[c], def = reads[d];
   if (!readsFor(state, c).includes(atk)) throw new Error(`${c} cannot pick ${atk} now`);
   if (!readsFor(state, d).includes(def)) throw new Error(`${d} cannot pick ${def} now`);
-  const b = breakdown(state, atk as CarrierRead, def as DefRead), roll = opts.roll ?? unit(state.seed, `roll:${state.turn}`) * 100, passed = roll < b.chance;
+  const b = breakdown(state, atk as CarrierRead, def as DefRead), roll = opts.roll ?? unit(state.seed, `roll:${state.turn}`) * 100, passed = roll < Math.round(b.chance * 10) / 10; // compare in tenths, exactly like the contract (avoids a 30.700000000000003 float edge)
   let outcome: Outcome, nextPhase: Phase = state.phase, nextPossession: Side = c, nextZone: Zone = state.zone;
   if (b.base === 'win') {
-    if (!passed) outcome = 'BLOCKED';
+    if (!passed) { outcome = 'TURNOVER'; nextPhase = 'MIDFIELD'; nextPossession = d; nextZone = 'CENTER'; } // lucky stop: the ball is lost, they take it from here
     else if (state.phase === 'MIDFIELD') { outcome = 'ADVANCE'; nextPhase = 'ATTACK'; nextZone = atk === 'WIDE' ? (unit(state.seed, `zone:${state.turn}`) < 0.5 ? 'LEFT' : 'RIGHT') : 'CENTER'; }
     else if (atk === 'HOLD') outcome = 'HOLD_ADVANTAGE';
     else { outcome = 'GOAL'; nextPhase = 'MIDFIELD'; nextPossession = d; nextZone = 'CENTER'; }
   } else if (b.base === 'neutral') {
-    if (passed) { outcome = 'KEEP_MIDFIELD'; nextPhase = 'MIDFIELD'; } else outcome = 'WASTED';
-  } else if (passed) { outcome = 'SURVIVED'; nextPhase = 'MIDFIELD'; }
+    if (passed) outcome = 'KEEP_MIDFIELD'; // keep the ball and stay where the play is (no drop back from attack)
+    else { outcome = 'TURNOVER'; nextPhase = 'MIDFIELD'; nextPossession = d; nextZone = 'CENTER'; } // a failed play loses the ball
+  } else if (passed) outcome = 'SURVIVED'; // held on: same phase, no drop back
   else { outcome = 'TURNOVER'; nextPhase = 'MIDFIELD'; nextPossession = d; nextZone = 'CENTER'; }
   const goal = outcome === 'GOAL', m = MOMENTUM[b.base][passed ? 'pass' : 'fail'];
   const turn = state.turn + 1, plan = clockPlan(state.seed, state.totalTurns), fullTime = turn >= state.totalTurns, halfTime = !fullTime && turn === plan.halfTurn;

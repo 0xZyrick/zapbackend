@@ -61,7 +61,8 @@ for (const seed of seeds) {
     s = next; c = core;
   }
 }
-const need = [...R.OUTCOME_NAMES, 'HALFTIME', 'FULLTIME', 'ADVANTAGE_ON'];
+// BLOCKED and WASTED are retired: a failed play is now a TURNOVER, so they are never produced.
+const need = [...R.OUTCOME_NAMES.filter((n) => n !== 'BLOCKED' && n !== 'WASTED'), 'HALFTIME', 'FULLTIME', 'ADVANTAGE_ON'];
 for (const n of need) if (!seen.has(n)) fail(`never exercised: ${n}`);
 console.log(`${seeds.length} matches, ${steps} turns, ${boundary} roll==chance boundary cases, coverage: ${need.filter((n) => seen.has(n)).length}/${need.length}`);
 console.log(failures === 0 ? 'PARITY OK' : `PARITY FAILED (${failures})`);

@@ -19,7 +19,7 @@ const mark = (s: Step) => {
   if (s.c.advantage && s.c.phase === R.ATT) seen.add('ADV_USED');
   if (s.out.chance10 === R.CHANCE_MIN) seen.add('CLAMP_MIN'); if (s.out.chance10 === R.CHANCE_MAX) seen.add('CLAMP_MAX');
 };
-const need = [...R.OUTCOME_NAMES, 'HALFTIME', 'FULLTIME', 'ADV', 'ADV_USED', 'WIDE_ZONE_0', 'WIDE_ZONE_2', 'CLAMP_MIN', 'CLAMP_MAX'];
+const need = [...R.OUTCOME_NAMES.filter((n) => n !== 'BLOCKED' && n !== 'WASTED'), 'HALFTIME', 'FULLTIME', 'ADV', 'ADV_USED', 'WIDE_ZONE_0', 'WIDE_ZONE_2', 'CLAMP_MIN', 'CLAMP_MAX'];
 const extras: Step[] = [];
 for (let m = 0; m < 2000 && (m < pairs.length || !need.every((n) => seen.has(n))); m++) {
   const [fh, fa] = pairs[m % pairs.length];
