@@ -118,7 +118,10 @@ export class Bot {
     if (turn !== rec.core.turn) throw new BotError(409, 'wrong_turn', `expected turn ${rec.core.turn}`);
     const c = this.cfg.crypto;
     if (commitHash(c, read, salt, BigInt(rec.player), id, turn) !== BigInt(t.hp)) throw new BotError(400, 'bad_reveal', 'reveal does not match the commit');
-    if (!R.isLegal(rec.core, R.HOME, read)) throw new BotError(400, 'illegal_read', 'that read is not available now');
+    if (!R.isLegal(rec.core, R.HOME, read)) {
+      console.log(`illegal_read match=${id} turn=${turn} read=${read} possession=${rec.core.possession} phase=${rec.core.phase} form=${rec.core.formHome} legal=${R.legalReads(rec.core, R.HOME).join(',')}`);
+      throw new BotError(400, 'illegal_read', 'that read is not available now');
+    }
 
     t.revealed = { homeRead: read, homeSalt: hex(salt) };
     const [roll10, zoneBit] = rollFor(c, salt, BigInt(t.botSalt), id, turn);
